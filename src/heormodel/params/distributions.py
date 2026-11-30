@@ -105,10 +105,11 @@ class Beta(Distribution):
     def from_mean_se(cls, mean: float, se: float) -> Beta:
         """Method-of-moments Beta from a mean and standard error.
 
-        Requires ``0 < mean < 1`` and ``se**2 < mean * (1 - mean)``.
+        Requires ``0 < mean < 1``, ``se > 0``, and ``se**2 < mean * (1 - mean)``.
         """
         if not 0.0 < mean < 1.0:
             raise ValueError("Beta mean must lie strictly in (0, 1).")
+        _positive_mean_se(mean, se, "Beta")
         nu = mean * (1.0 - mean) / se**2 - 1.0
         if nu <= 0.0:
             raise ValueError("se too large for a Beta with this mean: need se^2 < mean*(1-mean).")

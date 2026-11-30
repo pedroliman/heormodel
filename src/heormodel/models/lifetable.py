@@ -130,6 +130,8 @@ class LifeTable:
             >>> LifeTable(ages=[0.0], rates=[0.02]).life_expectancy(30.0)
             50.0
         """
+        if not hazard_ratio > 0:
+            raise ValueError("hazard_ratio must be positive.")
         start = float(age)
         idx = int(self._band(start))
         expectancy = 0.0

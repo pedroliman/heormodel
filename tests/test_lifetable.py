@@ -94,3 +94,10 @@ class TestLifeExpectancy:
         # From age 50: 10 years at rate 0.01, then rate 0.1 forever.
         expected = (1 - np.exp(-0.1)) / 0.01 + np.exp(-0.1) * 10.0
         assert two_band.life_expectancy(50.0) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("hazard_ratio", [0.0, -1.0, float("nan")])
+def test_life_expectancy_rejects_nonpositive_hazard_ratio(hazard_ratio):
+    table = LifeTable([0, 60], [0.01, 0.1])
+    with pytest.raises(ValueError, match="hazard_ratio must be positive"):
+        table.life_expectancy(60.0, hazard_ratio=hazard_ratio)
