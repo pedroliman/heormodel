@@ -12,6 +12,9 @@ Each entry links to the pull request that introduced it. Add a line under
 
 ### Fixed
 
+- `LifeTable.life_expectancy` returned -10.0 for `hazard_ratio=-1.0` and raised `ZeroDivisionError` for `hazard_ratio=0.0`, and `Beta.from_mean_se` accepted a negative `se` (using `se**2`) and raised `ZeroDivisionError` for `se=0.0`. Both now raise `ValueError`, consistent with `sample_time_to_death`, `Gamma`, and `LogNormal`
+  ([#133](https://github.com/pedroliman/heormodel/issues/133)).
+
 - `splice` returned NaN, with a `RuntimeWarning`, when the late curve's survival at the cutpoint underflowed to zero: `splice(exponential(0.2), exponential(1000.0), 4.0).survival(np.array([3., 5.]))` gave `[0.5488, nan]`. The spliced curve is now built on the cumulative hazard scale, `H_early(cutpoint) + H_late(t) - H_late(cutpoint)`, which gives `[0.5488, 0.0]` and is identical to the previous result wherever the old formula was finite
   ([#132](https://github.com/pedroliman/heormodel/issues/132)).
 

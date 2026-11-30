@@ -337,3 +337,9 @@ class TestResamplePosterior:
         post = pd.DataFrame({"c": [1.0, 2.0], "weight": [1.0, 1.0]})
         with pytest.raises(ValueError, match="positive integer"):
             resample_posterior(post, n=0)
+
+
+@pytest.mark.parametrize("se", [0.0, -0.05])
+def test_beta_from_mean_se_rejects_nonpositive_se(se):
+    with pytest.raises(ValueError, match="must be positive"):
+        Beta.from_mean_se(0.2, se)
